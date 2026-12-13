@@ -19,7 +19,7 @@ const projects = [
   {
     title:
       "실무에 처음 적용한 반응형 웹 프로젝트, 과업 완수를 넘어 핵심 역량으로",
-    slug: "ebstvradio-post",
+    slug: "ebs-responsive-post",
   },
   {
     title: "구축 업체 철수에 대비한 인수인계 주도 및 운영 업무 연속성 확보",
