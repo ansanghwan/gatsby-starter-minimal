@@ -33,10 +33,12 @@ const BlogPage = ({ data }) => {
               className="project-card__link"
             >
               <span className="project-card__media">
-                <GatsbyImage
-                  image={getImage(node.frontmatter.hero_image)}
-                  alt=""
-                />
+                {node.frontmatter.hero_image && (
+                  <GatsbyImage
+                    image={getImage(node.frontmatter.hero_image)}
+                    alt=""
+                  />
+                )}
               </span>
               <div className="project-card__overlay">
                 <div className="project-card__content">
@@ -47,7 +49,8 @@ const BlogPage = ({ data }) => {
                     <div className="project-card__row">
                       <span>Period</span>
                       <span>
-                        {node.frontmatter.date} – {node.frontmatter.enddate}
+                        {node.frontmatter.period ||
+                          `${node.frontmatter.date} – ${node.frontmatter.enddate}`}
                       </span>
                     </div>
                     <div className="project-card__row">
@@ -72,6 +75,7 @@ export const query = graphql`
     allMdx(sort: { frontmatter: { date: DESC } }) {
       nodes {
         frontmatter {
+          period
           date(formatString: "YYYY.MM.DD")
           enddate(formatString: "YYYY.MM.DD")
           hero_image {
