@@ -1,9 +1,9 @@
 .sanghwan-portfolio--featured {
   font-family: $font-family-pretendard;
 
-  .sanghwan-portfolio-body__inner {
-    padding: 32px 24px 64px;
-  }
+  // .sanghwan-portfolio-body__inner {
+  //   padding: 32px 24px 64px;
+  // }
 
   .page-title {
     max-width: none;
@@ -113,15 +113,11 @@
 
 @media (min-width: $breakpoint-lg) {
   .sanghwan-portfolio--featured {
-    .sanghwan-portfolio-body__inner {
-      padding: 64px 32px;
-    }
-
-    .page-title {
-      margin-bottom: 24px;
-      line-height: 1.292;
-      letter-spacing: -1.2px;
-    }
+    // .page-title {
+    //   margin-bottom: 24px;
+    //   line-height: 1.292;
+    //   letter-spacing: -1.2px;
+    // }
   }
 
   .featured-intro {
