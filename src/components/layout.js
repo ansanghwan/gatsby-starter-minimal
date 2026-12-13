@@ -35,7 +35,8 @@ const Layout = ({ pageTitle, children, pageClassName }) => {
                   <Link
                     to="/project-blog"
                     getProps={({ location }) =>
-                      location.pathname.startsWith("/project-blog")
+                      (location.pathname.startsWith("/project-blog") ||
+                        location.pathname.startsWith("/project-all"))
                         ? { className: "active" }
                         : {}
                     }
