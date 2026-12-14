@@ -88,25 +88,6 @@
   gap: 16px;
 }
 
-.home-portfolio__title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  h3 {
-    font-size: 28px;
-    margin: 0;
-    font-weight: 600;
-  }
-}
-
-.accent-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: #016fbb;
-  display: inline-block;
-}
-
 .portfolio-list {
   display: grid;
   gap: 20px;
@@ -122,6 +103,7 @@
     font-size: 22px;
     margin: 18px 0 10px;
     letter-spacing: -0.2px;
+    font-weight: 500;
   }
   p {
     font-size: 15px;
@@ -194,5 +176,32 @@
   }
   .portfolio-card {
     padding: 28px;
+  }
+}
+
+// Set animation start states before Gatsby hydrates the page.
+@media (prefers-reduced-motion: no-preference) {
+  .sanghwan-portfolio--home {
+    .home-hero__profile,
+    .home-hero__headline,
+    .home-hero__sub,
+    .home-hero__copy p,
+    .home-portfolio__head,
+    .portfolio-card {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .home-hero__profile {
+      transform: scale(0.9);
+    }
+
+    .home-hero__headline,
+    .home-hero__sub,
+    .home-hero__copy p,
+    .home-portfolio__head,
+    .portfolio-card {
+      transform: translateY(18px);
+    }
   }
 }

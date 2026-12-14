@@ -1,0 +1,67 @@
+---
+title: "할 일 관리 웹 서비스 구축"
+date: "2026-08-25"
+enddate: "2026-10-23"
+skill: "#Next.js, #TypeScript, #Tailwind CSS, #Git, #Jira"
+slug: "task-management"
+hero_image: "./task-management.png"
+hero_image_alt: "할 일 관리 웹 서비스의 대시보드 및 반응형 UI 화면"
+hero_image_credit_text: "할 일 관리 웹 서비스의 주요 화면입니다."
+hero_image_credit_link: ""
+---
+
+<div className="badge-wrap">
+  <span className="badge badge-javscript">#Next.js</span>
+  <span className="badge badge-javscript">#TypeScript</span>
+  <span className="badge badge-css">#Tailwind CSS</span>
+  <span className="badge badge-git">#Git</span>
+  <span className="badge badge-git">#Jira</span>
+</div>
+
+<div className="project-links">
+  <a
+    href="https://todo-sprint-test.vercel.app/ko"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="project-link"
+  >
+    사이트 보기 <span aria-hidden="true">↗</span>
+  </a>
+</div>
+
+- ### 📌 프로젝트 소개
+  - **서비스:** 프로젝트별 할 일과 작업 기록을 관리하는 4인 팀 웹 서비스
+  - **담당:** 공통 스타일·버튼, 반응형 GNB·레이아웃, 랜딩·작업대·프로젝트 상세 페이지
+  - **배포:** 팀 프로젝트를 바탕으로 개선한 개인 버전
+
+- ### 팀에서 사용하기 편한 공통 UI 기반 구성
+
+  여러 팀원이 각자 페이지를 개발하는 환경에서, 공통 스타일을 일관되게 적용하고 필요한 클래스명을 쉽게 찾을 수 있도록 사용 기준 구성
+
+  #### 1. 자주 쓰는 형태를 기본값으로 제공
+  - Tailwind CSS 기반 컬러·폰트 디자인 토큰 정의
+  - 기존 UI 개발 경험을 바탕으로 공통 버튼의 기본 디자인과 크기 설정
+  - 크기와 배경형·테두리형 스타일을 옵션으로 제공해 반복적인 스타일 지정 최소화
+
+  #### 2. 테마 변경을 고려한 스타일 기준 마련
+  - 배경·글자·테두리 등 용도별 라이트·다크 테마 CSS 변수 정의
+  - 개별 색상값 대신 용도에 맞는 공통 클래스를 사용하도록 팀 내 적용 기준 공유
+  - 이후 테마 색상 변경 시 공통 변수 중심으로 조정할 수 있는 기반 마련
+
+  #### 3. 클래스명을 바로 찾는 참고 페이지 제작
+  - 클래스명 확인을 위해 Storybook을 별도로 실행하는 번거로움을 줄이고자 서비스 내 참고 페이지 제작
+  - 공통 버튼 사용 예시와 컬러·폰트·다크 테마 클래스명 및 용도 정리
+  - 필요한 토큰 클래스명 복사 기능 제공 및 팀 내 공유·사용 방법 안내
+  - AI로 페이지 작성을 보조한 뒤 사용 기준에 맞게 결과 검토·수정
+
+- ### 공통 기반을 활용한 주요 페이지 구현
+  - Route Groups를 활용한 대시보드형·인증형 공통 레이아웃과 관련 디렉터리 구조 구성
+  - GNB를 공통 레이아웃에 배치해 기기별 메뉴 배치·열기·닫기 동작을 구현하고, 주요 데이터 연결 로직과 UI 역할 분리
+  - 랜딩·작업대(대시보드)·프로젝트 상세(목표 상세)의 마크업, 반응형 화면 및 페이지 로직 구현
+  - GSAP 기반 랜딩페이지 진입·스크롤 애니메이션 구현
+  - API 명세와 TypeScript 응답 타입을 확인해 사용자·프로젝트·할 일·진행률 데이터 연동
+  - 체크박스 완료 상태 변경을 API와 연결하고, 변경 결과를 할 일 목록과 진행률에 반영
+  - 공통 투두 컴포넌트·팝업에 필요한 데이터와 이벤트를 연결하고, 작업 결과에 따른 화면 갱신 처리
+  - 비동기 요청의 로딩·오류·빈 목록·추가 조회 상태 처리
+
+  > **협업 범위:** 작업대·프로젝트 상세 페이지 내부의 공통 투두 컴포넌트와 팝업, 설정 팝업과 테마 전환 기능, 다국어 기능은 다른 팀원이 구현했습니다.

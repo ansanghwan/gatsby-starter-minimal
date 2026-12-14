@@ -12,28 +12,8 @@
   //     max-width: 28ch;
   //   }
   // }
-
-  .sec-tit {
-    font-weight: 600;
-    font-size: 24px;
-    letter-spacing: -0.3px;
-  }
-  .about-sec__head {
-    margin-bottom: 42px;
-    width: 100%;
-  }
-  .about-sec__title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    h3 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 400;
-      letter-spacing: -0.4px;
-      flex: 1;
-      line-height: 1.2;
-    }
+  .page-title {
+    line-height: 1.3;
   }
   .my-picture {
     width: 104px;
@@ -66,7 +46,7 @@
     max-width: 30ch;
   }
   .about-profile__btns {
-    margin-top: 16px;
+    margin-top: 24px;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -105,9 +85,6 @@
   }
 
   .career-list {
-    > li:not(:first-child) {
-      margin-top: 10px;
-    }
     &__date {
       font-size: 14px;
       color: rgba(31, 31, 31, 0.6);
@@ -116,29 +93,60 @@
 
   .experience-list {
     display: grid;
-    gap: 18px;
     margin: 0;
     padding: 0;
   }
   .experience-item {
     display: flex;
-    flex-direction: column;
     gap: 12px;
     padding: 22px 0;
     border-bottom: 1px solid rgba(31, 31, 31, 0.12);
+    flex-wrap: wrap;
     &:first-child {
       padding-top: 6px;
     }
   }
   .experience-item__role {
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.2px;
+    span {
+      font-size: 14px;
+    }
+  }
+  .experience-item__org {
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: rgba(31, 31, 31, 0.62);
+    font-weight: 700;
+  }
+  .experience-item__submeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .experience-item__date {
+    font-size: 14px;
+    line-height: 1.4;
+    color: rgba(31, 31, 31, 0.6);
   }
   .experience-item__meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
+  }
+  .experience-item__desc {
+    width: 100%;
+    color: rgba(31, 31, 31, 0.6);
+  }
+  .experience-item__meta .btn-outline {
+    min-width: 96px;
+    justify-content: center;
+    text-align: center;
   }
   .about-sec {
     position: relative;
@@ -150,7 +158,7 @@
     }
   }
   .about-sec + .about-sec {
-    margin-top: 32px;
+    margin-top: 42px;
   }
   .about-sec__tit {
     margin-bottom: 32px;
@@ -159,42 +167,9 @@
     color: #1f1f1f;
     text-transform: uppercase;
   }
-  .closing-ment {
-    padding-top: 0.5rem;
-    text-align: right;
-  }
-  .strong-point-list {
-    margin-left: 16px;
-    > li {
-      em {
-        font-size: 12px;
-      }
-      &:not(:first-child) {
-        margin-top: 20px;
-      }
-    }
-  }
-  .about-sec.about-sec--hire {
-    margin-top: 0;
-    // border-top: 1px solid #808080;
-    padding-top: 32px;
-  }
-  .hire-benefits {
-    margin-top: 22px;
-    &__tit {
-      font-size: inherit;
-      font-weight: 600;
-    }
 
-    &__list > li {
-      font-size: 15px;
-      color: rgba(31, 31, 31, 0.7);
-    }
-    &__group {
-      &:not(:first-child) {
-        margin-top: 24px;
-      }
-    }
+  .accordion__button {
+    font-size: 20px;
   }
 }
 @media (min-width: $breakpoint-sm) {
@@ -239,20 +214,19 @@
     }
 
     .experience-item {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
+      align-items: start;
+    }
+    .experience-item__role {
+      margin-right: auto;
     }
     .experience-item__meta {
+      margin-left: auto;
       justify-content: flex-end;
     }
   }
 }
 @media (min-width: $breakpoint-lg) {
   .sanghwan-portfolio--about {
-    .about-sec__title h3 {
-      font-size: 36px;
-    }
     .about-sec {
       font-size: 20px;
       line-height: 34px;
@@ -281,6 +255,26 @@
     .hire-benefits__list > li,
     .accordion__detail-list {
       font-size: 18px;
+    }
+  }
+}
+
+// Hide reveal targets before hydration; reduced motion keeps content visible.
+@media (prefers-reduced-motion: no-preference) {
+  .sanghwan-portfolio--about {
+    .page-title__about,
+    .section-header,
+    .about-profile__left,
+    .about-profile__desc,
+    .about-profile__btns,
+    .about-profile__note,
+    .about-skill-badges,
+    .about-intro p,
+    .experience-item,
+    .accordion__item {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px);
     }
   }
 }
