@@ -17,12 +17,14 @@ const BlogPost = ({ data, children }) => {
       pageClassName="sanghwan-portfolio--mdx"
     >
       <div className="project-detail">
-        <div className="project-detail__img">
-          <GatsbyImage
-            image={image}
-            alt={data.mdx.frontmatter.hero_image_alt}
-          />
-        </div>
+        {image && (
+          <div className="project-detail__img">
+            <GatsbyImage
+              image={image}
+              alt={data.mdx.frontmatter.hero_image_alt}
+            />
+          </div>
+        )}
         <div className="project-detail__cont">
           {/* <p>{data.mdx.frontmatter.date}</p> */}
           {/* <p>
@@ -40,8 +42,8 @@ const BlogPost = ({ data, children }) => {
 };
 
 export const query = graphql`
-  query ($id: String) {
-    mdx(id: { eq: $id }) {
+  query ($frontmatter__slug: String!) {
+    mdx(frontmatter: { slug: { eq: $frontmatter__slug } }) {
       frontmatter {
         title
         date(formatString: "YYYY.MM.DD")
