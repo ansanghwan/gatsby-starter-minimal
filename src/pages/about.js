@@ -181,11 +181,21 @@ const AboutPage = () => {
               </a>
               <a
                 className="btn-outline"
-                href="/ansanghwan_resume.pdf"
+                href="https://drive.google.com/file/d/1aczV6WWWnxJH2X75NOEaJuzPxWPjhkJD/view?usp=drive_link"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="English resume (PDF, opens in a new tab)"
               >
-                Resume (PDF)
+                English Resume <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                className="btn-outline"
+                href="https://drive.google.com/file/d/1jg-u9gxyEYhHVwsiUb3rJkwBujXYFa8t/view?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="국문 이력서 보기 (PDF, 새 탭)"
+              >
+                국문 이력서 <span aria-hidden="true">↗</span>
               </a>
             </div>
             <p className="about-profile__note">
